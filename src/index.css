@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+/* Gradient overlay for hero video/image */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.55),
+    rgba(0, 0, 0, 0.25),
+    rgba(0, 0, 0, 0)
+  );
+}
+
+/* Lightweight parallax sections */
+.parallax {
+  background-attachment: fixed;   /* key for parallax effect */
+  background-size: cover;
+  background-position: center;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .parallax {
+    background-attachment: scroll;
+  }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee {
+  display: inline-flex;
+  min-width: 200%;
+  will-change: transform;
+  animation: marquee 30s linear infinite;
+}
+
+.prose pre code { white-space: pre-wrap; }
+
+/* Respect iOS notches and Android cutouts */
+:root { --safe-top: env(safe-area-inset-top); --safe-bottom: env(safe-area-inset-bottom); }
+html, body { height: 100%; }
+
+/* Better momentum scroll for horizontal carousels on iOS */
+.scroll-touch { -webkit-overflow-scrolling: touch; }
+
+/* Prevent text bumping on rotate */
+@media (max-width: 360px) {
+  html { font-size: 15.5px; } /* tiny phones */
+}
+
+/* Reduce parallax/animation for low-motion users */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-smooth { scroll-behavior: auto; }
+  .marquee, [class*="animate-"], [class*="transition"] { animation: none !important; transition: none !important; }
+}
+
+.line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* parallax helper — subtle parallax using background-attachment on desktop */
+@media (min-width: 768px) {
+  .parallax {
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed; /* subtle effect on desktop */
+  }
+}
+
+/* hero overlay if you need */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.15), rgba(0,0,0,0.1));
+  pointer-events: none;
+}
+
+/* Optional: subtle body base style (feel free to keep/remove) */
+body {
+  background-color: #f8fafc; /* slate-50 */
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+  
